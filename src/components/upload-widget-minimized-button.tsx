@@ -1,0 +1,15 @@
+import * as Collapsible from '@radix-ui/react-collapsible'
+import { Maximize2 } from 'lucide-react'
+
+export function UploadWidgetMinimizedButton() {
+  return (
+    <Collapsible.Trigger className="group w-full bg-white/5 py-3 px-5 flex items-center justify-between">
+      <h2 className="text-sm font-medium">Upload files</h2>
+
+      <Maximize2
+        strokeWidth={1.5}
+        className="size-4 text-neutral-400 group-hover:text-neutral-100"
+      />
+    </Collapsible.Trigger>
+  )
+}
