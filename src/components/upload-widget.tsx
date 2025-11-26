@@ -1,16 +1,37 @@
 import * as Collapsible from '@radix-ui/react-collapsible'
-import { useState } from 'react'
+import { motion, useCycle } from 'motion/react'
 import { UploadWidgetDropzone } from './upload-widget-dropzone'
 import { UploadWidgetHeader } from './upload-widget-header'
 import { UploadWidgetMinimizedButton } from './upload-widget-minimized-button'
 import { UploadWidgetUploadList } from './upload-widget-upload-list'
 
 export function UploadWidget() {
-  const [isWidgetOpen, setIsWidgetOpen] = useState(false)
+  const [isWidgetOpen, toggleWidgetOpen] = useCycle(false, true)
+  const isThereAnyPendingUpload = true
 
   return (
-    <Collapsible.Root onOpenChange={setIsWidgetOpen} open={isWidgetOpen}>
-      <div className="overflow-hidden bg-neutral-900 w-[360px] rounded-xl shadow-shape">
+    <Collapsible.Root onOpenChange={() => toggleWidgetOpen()} asChild>
+      <motion.div
+        data-progress={isThereAnyPendingUpload}
+        className="bg-neutral-900 overflow-hidden w-[360px] rounded-xl data-[state=open]:shadow-shape border border-transparent animate-border-gradient data-[state=closed]:rounded-3xl data-[state=closed]:data-[progress=false]:shadow-shape data-[state=closed]:data-[progress=true]:[background:linear-gradient(45deg,#09090B,--theme(--color-neutral-900)_50%,#09090B)_padding-box,conic-gradient(from_var(--border-angle),--theme(--color-neutral-700/.48)_80%,--theme(--color-blue-500)_86%,--theme(--color-blue-300)_90%,--theme(--color-blue-500)_94%,--theme(--color-neutral-600/.48))_border-box]"
+        animate={isWidgetOpen ? 'open' : 'closed'}
+        variants={{
+          closed: {
+            width: 'max-content',
+            height: 44,
+            transition: {
+              type: 'inertia',
+            },
+          },
+          open: {
+            width: 360,
+            height: 'auto',
+            transition: {
+              duration: 0.2,
+            },
+          },
+        }}
+      >
         {!isWidgetOpen && <UploadWidgetMinimizedButton />}
         <Collapsible.Content>
           <UploadWidgetHeader />
@@ -21,7 +42,7 @@ export function UploadWidget() {
             <UploadWidgetUploadList />
           </div>
         </Collapsible.Content>
-      </div>
+      </motion.div>
     </Collapsible.Root>
   )
 }

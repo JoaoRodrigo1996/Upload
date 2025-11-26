@@ -1,10 +1,29 @@
 import * as Progress from '@radix-ui/react-progress'
 import { Copy, Download, ImageUp, RefreshCcw, X } from 'lucide-react'
+import { motion } from 'motion/react'
 import { Button } from './ui/button'
 
 export function UploadWidgetUploadItem() {
   return (
-    <div className="p-3 rounded-lg flex flex-col gap-3 shadow-content bg-white/5 relative overflow-hidden [&+div]:mt-2">
+    <motion.div
+      className="p-3 rounded-lg flex flex-col gap-3 shadow-content bg-white/5 relative overflow-hidden [&+div]:mt-2"
+      initial="closed"
+      animate="open"
+      variants={{
+        open: {
+          opacity: 1,
+          transition: {
+            duration: 0.4,
+          },
+        },
+        closed: {
+          opacity: 0,
+          transition: {
+            duration: 0.4,
+          },
+        },
+      }}
+    >
       <div className="flex flex-col gap-1">
         <span className="text-xs font-medium flex items-center gap-1">
           <ImageUp className="size-3 text-neutral-300" strokeWidth={1.5} />
@@ -47,6 +66,6 @@ export function UploadWidgetUploadItem() {
           <span className="sr-only">Cancel upload</span>
         </Button>
       </div>
-    </div>
+    </motion.div>
   )
 }
