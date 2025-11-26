@@ -1,4 +1,6 @@
+import { enableMapSet } from 'immer'
 import { create } from 'zustand'
+import { immer } from 'zustand/middleware/immer'
 
 export type Upload = {
   name: string
@@ -10,25 +12,28 @@ type UploadState = {
   addUploads: (files: File[]) => void
 }
 
-export const useUploads = create<UploadState>((set, get) => {
-  function addUploads(files: File[]) {
-    for (const file of files) {
-      const uploadId = crypto.randomUUID()
-      const upload: Upload = {
-        name: file.name,
-        file,
-      }
+enableMapSet()
 
-      set(state => {
-        return {
-          uploads: state.uploads.set(uploadId, upload),
+export const useUploads = create<UploadState>()(
+  immer(set => {
+    function addUploads(files: File[]) {
+      for (const file of files) {
+        const uploadId = crypto.randomUUID()
+
+        const upload: Upload = {
+          name: file.name,
+          file,
         }
-      })
-    }
-  }
 
-  return {
-    uploads: new Map(),
-    addUploads,
-  }
-})
+        set(state => {
+          state.uploads.set(uploadId, upload)
+        })
+      }
+    }
+
+    return {
+      uploads: new Map(),
+      addUploads,
+    }
+  })
+)
