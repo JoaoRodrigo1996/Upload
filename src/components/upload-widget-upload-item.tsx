@@ -16,6 +16,11 @@ export function UploadWidgetUploadItem({
 }: UploadWidgetUploadItemProps) {
   const cancelUpload = useUploads(store => store.cancelUpload)
 
+  const progress = Math.min(
+    Math.round((upload.uploadSizeInBytes * 100) / upload.originalSizeInBytes),
+    100
+  )
+
   return (
     <motion.div
       className="p-3 rounded-lg flex flex-col gap-3 shadow-content bg-white/5 relative overflow-hidden [&+div]:mt-2"
@@ -43,7 +48,9 @@ export function UploadWidgetUploadItem({
         </span>
 
         <span className="text-xxs text-neutral-400 flex items-center gap-1.5">
-          <span className="line-through">{formatBytes(upload.file.size)}</span>
+          <span className="line-through">
+            {formatBytes(upload.originalSizeInBytes)}
+          </span>
           <div className="size-1 rounded-full bg-neutral-700" />
           <span className="">
             300KB <span className="text-green-400">-94%</span>
@@ -52,7 +59,9 @@ export function UploadWidgetUploadItem({
           {upload.status === 'success' && (
             <span className="text-green-400">Success</span>
           )}
-          {upload.status === 'progress' && <span className="">45%</span>}
+          {upload.status === 'progress' && (
+            <span className="">{progress}%</span>
+          )}
           {upload.status === 'error' && (
             <span className="text-red-400">Error</span>
           )}
@@ -63,12 +72,15 @@ export function UploadWidgetUploadItem({
       </div>
 
       <Progress.Root
+        value={progress}
         data-status={upload.status}
         className="group bg-neutral-700 rounded-full h-1 overflow-hidden"
       >
         <Progress.Indicator
-          className="bg-blue-500 h-1 rounded-full group-data-[status=success]:bg-green-400 group-data-[status=error]:bg-red-400 group-data-[status=canceled]:bg-amber-400"
-          style={{ width: upload.status === 'progress' ? '45%' : '100%' }}
+          className="bg-blue-500 h-1 rounded-full group-data-[status=success]:bg-green-400 group-data-[status=error]:bg-red-400 group-data-[status=canceled]:bg-amber-400 transition-all"
+          style={{
+            width: upload.status === 'progress' ? `${progress}%` : '100%',
+          }}
         />
       </Progress.Root>
 
