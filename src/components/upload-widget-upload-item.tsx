@@ -56,8 +56,19 @@ export function UploadWidgetUploadItem({
             {formatBytes(upload.originalSizeInBytes)}
           </span>
           <div className="size-1 rounded-full bg-neutral-700" />
-          <span className="">
-            300KB <span className="text-green-400">-94%</span>
+          <span>
+            {formatBytes(upload.compressedSizeInBytes ?? 0)}
+            {upload.compressedSizeInBytes && (
+              <span className="text-green-400">
+                -
+                {Math.round(
+                  ((upload.originalSizeInBytes - upload.compressedSizeInBytes) *
+                    100) /
+                    upload.originalSizeInBytes
+                )}
+                %
+              </span>
+            )}
           </span>
           <div className="size-1 rounded-full bg-neutral-700" />
           {upload.status === 'success' && (
@@ -90,12 +101,15 @@ export function UploadWidgetUploadItem({
 
       <div className="absolute top-2.5 right-2.5 flex items-center gap-1">
         <Button
-          disabled={upload.status !== 'success'}
+          asChild
+          aria-disabled={upload.status !== 'success'}
           type="button"
           size="icon-sm"
         >
-          <Download className="size-4" strokeWidth={1.5} />
-          <span className="sr-only">Download compressed image</span>
+          <a href={upload.remoteUrl} download={upload.name}>
+            <Download className="size-4" strokeWidth={1.5} />
+            <span className="sr-only">Download compressed image</span>
+          </a>
         </Button>
         <Button
           disabled={!upload.remoteUrl}

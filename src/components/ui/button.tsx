@@ -1,9 +1,10 @@
+import { Slot } from '@radix-ui/react-slot'
 import type { ComponentProps, ReactNode } from 'react'
 import { tv, type VariantProps } from 'tailwind-variants'
 
 const buttonVariants = tv(
   {
-    base: 'text-neutral-400 rounded-lg hover:text-neutral-100 hover:bg-neutral-800 disabled:opacity-50 disabled:pointer-events-none',
+    base: 'text-neutral-400 rounded-lg hover:text-neutral-100 hover:bg-neutral-800 disabled:opacity-50 disabled:pointer-events-none aria-disabled:opacity-50 aria-disabled:pointer-events-none',
 
     variants: {
       size: {
@@ -23,19 +24,23 @@ const buttonVariants = tv(
 type ButtonVariants = ComponentProps<'button'> &
   VariantProps<typeof buttonVariants>
 
-interface ButtonProps extends ButtonVariants {
+type ButtonProps = ButtonVariants & {
   children: ReactNode
+  asChild?: boolean
 }
 
 export const Button = ({
   size,
   className,
   children,
+  asChild,
   ...props
 }: ButtonProps) => {
+  const Component = asChild ? Slot : 'button'
+
   return (
-    <button className={buttonVariants({ size, className })} {...props}>
+    <Component className={buttonVariants({ size, className })} {...props}>
       {children}
-    </button>
+    </Component>
   )
 }
