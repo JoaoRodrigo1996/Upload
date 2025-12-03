@@ -10,8 +10,8 @@ const CircularProgressBar: React.FC<CircularProgressBarProps> = ({
   progress,
   size = 120,
   strokeWidth = 8,
-  circleColor = 'text-zinc-800',
-  progressColor = 'text-indigo-500',
+  circleColor = 'text-neutral-800',
+  progressColor = 'text-blue-500',
 }) => {
   const center = size / 2
   const radius = center - strokeWidth / 2
@@ -45,10 +45,10 @@ const CircularProgressBar: React.FC<CircularProgressBarProps> = ({
         />
       </svg>
       <div
-        className={`absolute inset-0 flex items-center justify-center text-xs font-medium text-zinc-50`}
+        className={`absolute inset-0 flex items-center justify-center text-xs font-medium text-neutral-50`}
       >
         {progress}
-        <span className="text-xxs text-zinc-400">%</span>
+        <span className="text-xxs text-neutral-400">%</span>
       </div>
     </div>
   )
